@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg, #fadcdd, #fad0c4);
+        }
+
+        .container{
+            text-align:center;
+            background: rgba(255,255,255,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            margin-bottom: 20px;
+            color:#333;
+        }
+
+        .dice{
+            height: 150px;
+            transition: transform 0.3s ease;
+        }
+
+        .rolling{
+            animation: roll 0.5s linear;
+        }
+
+      
+
+        button{
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 30px;
+            background: #ff6a88;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #ff3d6d;
+            transform: scale(1.05);
+        }
+
+        .result{
+            margin-top: 15px;
+            font-size: 18px;
+            color:#222;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1> Dice Roller</h1>
+
+        <img src="dice1.png" id="dice" class="dice">
+
+        <br>
+
+        <button onclick="rollDice()">Roll Dice</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function rollDice(){
+            const dice = document.getElementById("dice");
+            const result = document.getElementById("result");
+
+            // Animation
+            dice.classList.add("rolling");
+
+            setTimeout(() => {
+                const random = Math.floor(Math.random() * 6) + 1;
+
+                dice.src = "dice" + random + ".png";
+                result.innerText = "You got: " + random;
+
+                dice.classList.remove("rolling");
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
